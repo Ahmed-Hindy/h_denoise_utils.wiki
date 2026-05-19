@@ -1,31 +1,46 @@
 # Troubleshooting
 
-## No idenoise executable found
+## Bundled Denoiser Not Found
 
-- Verify Houdini is installed and `idenoise` exists in the Houdini `bin`.
-- In the UI, use the custom EXE picker to point at `idenoise.exe`.
+- Reinstall or rebuild the OptiX package so the bundled runtime folders are
+  present.
+- For development runs, set `HDU_DENOISER_EXE` to a compatible `Denoiser.exe`.
+- If you selected a specific runtime, confirm the matching folder exists under
+  the bundled vendor directory.
 
-## No EXR planes detected
+## Unsupported OptiX Runtime
 
-- Confirm the input path points to an EXR file or folder with EXRs.
-- Use a known-good EXR and verify `oiiotool` is available.
+- Valid `HDU_OPTIX_VERSION` values are `8.1`, `9.0`, and `9.1`.
+- The GUI defaults to OptiX 9.0.
+- If OptiX 9.1 fails during initialization, update the NVIDIA driver or choose
+  OptiX 9.0/8.1 for compatibility.
 
-## AOV scan timeout
+## No EXR AOVs Detected
+
+- Confirm the input path points to an EXR file or a folder containing EXRs.
+- Try a known-good multipart EXR file first.
+- Confirm the EXR contains named parts/channels matching the expected beauty,
+  albedo, normal, or AOV names.
+
+## AOV Scan Timeout
 
 - Large folders can be slow. Try a single EXR file first.
-- Increase the timeout in `ui/aov_scan_manager.py` if needed.
+- Reduce the folder size or test with a representative frame.
+- If needed, adjust the timeout in `ui/aov_scan_manager.py`.
 
-## OptiX vs OIDN mismatch
+## Outputs Are Skipped
 
-- OptiX requires NVIDIA hardware.
-- If OptiX fails, switch to OIDN (CPU).
+- If outputs already exist and Replace Existing is off, files are skipped.
+- Enable Replace Existing or change the output prefix.
 
-## Outputs are skipped
+## Legacy Houdini/OIDN Options Fail
 
-- If outputs already exist and "Replace Existing" is off, files are skipped.
-- Enable "Replace Existing" or change the output prefix.
+The bundled OptiX branch intentionally rejects Houdini-only settings such as
+OIDN backend selection, temporal denoising, SideFX JSON options, SideFX EXR
+mode, motion-vector settings, and custom `idenoise` paths. Use the
+Houdini-linked package when you need those features.
 
-## UI starts but logs are empty
+## UI Starts But Logs Are Empty
 
 - The UI log handler only captures logs sent through `_log`.
 - Ensure worker logs emit `log_message`.

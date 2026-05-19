@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Release Variants](Release-Variants)
 - [Architecture](Architecture)
 - [Codebase Tour](Codebase-Tour)
 - [Common Tasks](Common-Tasks)

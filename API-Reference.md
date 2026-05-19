@@ -11,7 +11,7 @@ use this list as a navigation aid.
 
 ## Discovery Modules
 
-- `h_denoise_utils.discovery.houdini`
+- `h_denoise_utils.discovery.bundled_denoiser`
 - `h_denoise_utils.discovery.exr_inspector`
 - `h_denoise_utils.discovery.aov_validator`
 
@@ -23,6 +23,7 @@ use this list as a navigation aid.
 ## UI Modules
 
 - `h_denoise_utils.ui.main_window`
+- `h_denoise_utils.ui.sections`
 - `h_denoise_utils.ui.worker`
 - `h_denoise_utils.ui.widgets`
-
+- `h_denoise_utils.ui.tooltips`
